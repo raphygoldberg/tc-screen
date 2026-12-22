@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toras Chaim screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:#0B1F4D}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;overflow:hidden;font-family:Heebo,sans-serif;color:#fff;background:#0B1F4D}
+.slide.on{opacity:1}
+.pad{position:relative;height:100%;box-sizing:border-box;padding:72px 64px 56px;display:flex;flex-direction:column;gap:44px}
+.top{display:flex;align-items:center;gap:24px}
+.top img{height:96px;background:#fff;border-radius:18px;padding:10px 18px}
+.wm{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:64px;color:#fff;line-height:1}.wm i{font-style:normal;color:#C9D3EA}.sponsor .wm{font-size:110px}
+.rule{flex:1;height:2px;background:rgba(242,201,76,.5)}
+.tag{font-size:30px;font-weight:500;color:#F2C94C;margin:0}
+.kicker{font-size:30px;font-weight:700;letter-spacing:.14em;color:#F2C94C;margin:0 0 8px}
+h1{font-family:'Frank Ruhl Libre',serif;font-size:92px;line-height:1.05;margin:0;font-weight:700}
+.sub{font-size:34px;color:#C9D3EA;margin:8px 0 0}
+.foot{margin-top:auto;text-align:center;font-size:28px;color:#8FA0C6}
+.card{background:rgba(255,255,255,.07);border-radius:28px;padding:36px 40px;display:flex;flex-direction:column;gap:14px}
+.card.light{background:#F7F3E8;color:#0B1F4D}
+.card.light .ch{color:#9A7413}
+.card.dark{background:#05112E;border:2px solid rgba(242,201,76,.35);align-items:center;text-align:center}
+.ch{font-size:28px;font-weight:700;letter-spacing:.1em;color:#F2C94C;margin:0}
+.ct{font-size:40px;line-height:1.4;margin:0}
+.big{font-family:'Frank Ruhl Libre',serif;font-size:60px;line-height:1.1;font-weight:700;margin:0}
+.heb{font-family:'Frank Ruhl Libre',serif;font-size:58px;color:#F2C94C;margin:0}
+.tt{display:grid;grid-template-columns:1.35fr 1fr 1.15fr .9fr;gap:12px;align-items:center;padding:22px 28px;border-radius:22px}
+.tt.h{font-size:26px;font-weight:700;letter-spacing:.06em;color:#F2C94C;padding-top:0;padding-bottom:0}
+.tt.r{background:rgba(255,255,255,.07)}
+.tt.r.today{background:#F2C94C;color:#0B1F4D}
+.tt .d{font-size:40px;font-weight:700;line-height:1.1}
+.tt .n{font-size:26px;opacity:.8}
+.tt .v{font-size:46px;font-weight:500}
+.erev{background:rgba(242,201,76,.12);border:2px solid rgba(242,201,76,.45);border-radius:28px;padding:30px 36px}
+.erev p{margin:0;font-size:38px}
+.erev .ch{margin-bottom:10px}
+.kids{background:#123A35}
+.kids .rule{background:rgba(240,160,110,.6)}
+.kids .kicker,.kids .tag,.kids .foot{color:#F4A97A}
+.q{display:flex;gap:26px;align-items:center;background:#F7F1E3;color:#16302C;border-radius:22px;padding:28px 32px}
+.q b{flex:none;width:68px;height:68px;border-radius:34px;background:#1F5A52;color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center}
+.q span{font-size:40px;line-height:1.3;font-weight:500}
+.bg{position:absolute;inset:-60px;filter:blur(40px) brightness(.5);overflow:hidden}
+.box{position:absolute;overflow:hidden;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.box img,.bg img{position:absolute;max-width:none}
+.cap{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);white-space:nowrap;background:rgba(5,17,46,.85);border:2px solid rgba(242,201,76,.5);border-radius:999px;padding:20px 44px;font-size:36px;font-weight:500}
+.sponsor{background:#F7F3E8;color:#0B1F4D}
+.sponsor .pad{align-items:center;text-align:center;justify-content:center}
+.sponsor .logo{background:#0B1F4D;border-radius:36px;padding:34px 48px}
+.sponsor .logo img{height:170px;display:block}
+.sponsor .kicker{color:#9A7413}
+.sponsor h1{font-size:110px}
+.sponsor .ct{color:#2E3B5C}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(function(){
+var P=new URLSearchParams(location.search), stage=document.getElementById('stage');
+var DUR={times:15000,notice:10000,poster:12000,questions:12000,sponsor:8000};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fit(){
+  var W=innerWidth,H=innerHeight;
+  var rot=P.has('rot')?Number(P.get('rot')):(W>H?-90:0);
+  var s=(rot%180)?Math.min(W/1920,H/1080):Math.min(W/1080,H/1920);
+  stage.style.transform='translate(-50%,-50%) rotate('+rot+'deg) scale('+s+')';
+}
+addEventListener('resize',fit);fit();
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function mark(){return window.TC_LOGO?'<img src="'+window.TC_LOGO+'" alt="Toras Chaim">':'<span class="wm" dir="rtl">תורת <i>חיים</i></span>'}
+function top(tag){return '<div class="top">'+mark()+'<div class="rule"></div>'+(tag?'<p class="tag">'+esc(tag)+'</p>':'')+'</div>'}
+function head(k,t,sub){return '<div>'+(k?'<p class="kicker">'+esc(k)+'</p>':'')+'<h1>'+esc(t)+'</h1>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'}
+function crop(src,c,bw,bh,mode){
+  var s=mode==='cover'?Math.max(bw/c[2],bh/c[3]):Math.min(bw/c[2],bh/c[3]);
+  var w=c[2]*s,h=c[3]*s;
+  return {w:w,h:h,img:'<img src="'+esc(src)+'" alt="" style="width:'+(c[4]||1414)*s+'px;left:'+(-c[0]*s+(mode==='cover'?(bw-w)/2:0))+'px;top:'+(-c[1]*s+(mode==='cover'?(bh-h)/2:0))+'px">'};
+}
+var R={
+  times:function(d){
+    var t=today(),rows=d.rows.map(function(r){return '<div class="tt r'+(r.date===t?' today':'')+'"><div><div class="d">'+esc(r.day)+'</div><div class="n">'+esc(r.note||'')+'</div></div><div class="v">'+esc(r.shacharis||'—')+'</div><div class="v">'+esc(r.mincha||'—')+'</div><div class="v">'+esc(r.maariv||'—')+'</div></div>'}).join('');
+    var erev=d.erev?'<div class="erev"><p class="ch">'+esc(d.erev.title)+'</p><p>'+d.erev.lines.map(esc).join('<br>')+'</p></div>':'';
+    return '<div class="pad">'+top(d.tag)+head(d.kicker,d.title,d.sub)+'<div style="display:flex;flex-direction:column;gap:14px"><div class="tt h"><span>DAY</span><span>SHACHARIS</span><span>MINCHA / MAARIV</span><span>MAARIV</span></div>'+rows+'</div>'+erev+'<p class="foot">'+esc(d.foot||'toraschaim.org.uk')+'</p></div>';
+  },
+  notice:function(d){
+    var cards=(d.cards||[]).map(function(c){
+      if(c.style==='dark')return '<div class="card dark">'+(c.heb?'<p class="heb" dir="rtl">'+esc(c.heb)+'</p>':'')+'<p class="ct">'+esc(c.text)+'</p></div>';
+      return '<div class="card '+(c.style||'')+'">'+(c.head?'<p class="ch">'+esc(c.head)+'</p>':'')+(c.big?'<p class="big">'+esc(c.big)+'</p>':'')+(c.text?'<p class="ct">'+esc(c.text)+'</p>':'')+'</div>';
+    }).join('');
+    return '<div class="pad">'+top(d.tag)+head(d.kicker,d.title,d.sub)+'<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px">'+cards+'</div><p class="foot">'+esc(d.foot||'toraschaim.org.uk')+'</p></div>';
+  },
+  questions:function(d){
+    var q=d.qs.map(function(x,i){return '<div class="q"><b>'+(d.start+i)+'</b><span>'+esc(x)+'</span></div>'}).join('');
+    return '<div class="pad">'+top('TC KIDS')+head(d.kicker||'QUESTIONS ON THE PARSHA',d.title,d.sub)+'<div style="display:flex;flex-direction:column;gap:20px">'+q+'</div><p class="foot">'+esc(d.foot||'Answers on the screen next week')+'</p></div>';
+  },
+  poster:function(d){
+    var b=crop(d.src,d.crop,1180,2040,'cover'),f=crop(d.src,d.crop,960,d.caption?1500:1700,'fit');
+    var x=(1080-f.w)/2,y=d.caption?(1920-180-f.h)/2:(1920-f.h)/2;
+    return '<div class="bg"><div style="position:absolute;inset:0">'+b.img+'</div></div><div class="box" style="left:'+x+'px;top:'+y+'px;width:'+f.w+'px;height:'+f.h+'px">'+f.img+'</div>'+(d.caption?'<div class="cap">'+esc(d.caption)+'</div>':'');
+  },
+  sponsor:function(d){
+    return '<div class="pad"><div class="logo">'+mark()+'</div><p class="kicker" style="margin-top:80px">'+esc(d.kicker)+'</p><h1>'+esc(d.title)+'</h1><p class="ct">'+esc(d.text)+'</p></div>';
+  }
+};
+var slides=[],i=-1,timer;
+function build(){
+  stage.innerHTML='';
+  slides=((window.SLIDES||{}).slides||[]).filter(function(d){return R[d.type]}).map(function(d){
+    var el=document.createElement('div');el.className='slide'+(d.type==='questions'?' kids':'')+(d.type==='sponsor'?' sponsor':'');
+    try{el.innerHTML=R[d.type](d)}catch(e){el.innerHTML=''}
+    stage.appendChild(el);return {el:el,ms:d.seconds?d.seconds*1000:DUR[d.type]};
+  });
+  var only=P.get('slide');
+  if(only!==null&&slides[+only]){slides[+only].el.classList.add('on');return}
+  next();
+}
+function next(){
+  if(!slides.length)return;
+  if(i>=0)slides[i].el.classList.remove('on');
+  i=(i+1)%slides.length;slides[i].el.classList.add('on');
+  clearTimeout(timer);timer=setTimeout(next,slides[i].ms);
+}
+function load(cb){
+  var s=document.createElement('script');s.src='slides.js?v='+Date.now();
+  s.onload=cb;s.onerror=cb;document.head.appendChild(s);
+}
+var a=document.createElement('script');a.src='assets.js';a.onload=function(){load(build)};a.onerror=function(){load(build)};document.head.appendChild(a);
+setTimeout(function(){location.reload()},30*60*1000);
+})();
+</script>
+</body>
+</html>
