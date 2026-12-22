@@ -19,6 +19,30 @@ window.SLIDES = {
       "erev": {"title": "EREV SHABBOS, FRIDAY 25 DECEMBER", "lines": ["Candle lighting 15:40", "Mincha & Kabbolos Shabbos 15:40"]}
     },
     {
+      "type": "shabbos",
+      "kicker": "SHABBOS · 19 DECEMBER · 9 TEVES",
+      "title": "Parshas Vayigash",
+      "heb": "פרשת ויגש",
+      "sections": [
+        {"title": "EREV SHABBOS", "rows": [
+          {"label": "Mincha & Kabbolas Shabbos", "time": "15:36"},
+          {"label": "Candle lighting", "time": "15:36", "hl": true}
+        ]},
+        {"title": "SHABBOS", "rows": [
+          {"label": "Shacharis, then Kiddush", "time": "09:00"},
+          {"label": "Youth Minyan", "time": "09:30"},
+          {"label": "Mincha, then Seudah Shlishis", "time": "15:36"},
+          {"label": "Maariv & Motzei Shabbos", "time": "16:51", "hl": true},
+          {"label": "Avos u'Bonim", "time": "17:50"}
+        ]}
+      ],
+      "notes": ["Anim Zemiros led by Isaac Finger"]
+    },
+    {
+      "type": "avos",
+      "time": "17:50"
+    },
+    {
       "type": "notice",
       "kicker": "MAZEL TOV",
       "title": "Mazel Tov!",

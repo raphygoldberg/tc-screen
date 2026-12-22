@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toras Chaim screen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 #stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:#0B1F4D}
@@ -23,6 +23,21 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 .zm{width:100%;box-sizing:border-box;background:rgba(255,255,255,.07);border-radius:28px;padding:30px 40px;text-align:left}
 .zg{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.zr{display:flex;justify-content:space-between;font-size:34px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}.zr b{font-weight:700}
 .zn{font-size:22px;color:#8FA0C6;margin:14px 0 0}
+.sh .sec{background:rgba(255,255,255,.07);border-radius:28px;padding:30px 40px}
+.sh .sec .ch{margin-bottom:12px}
+.sh .tr{display:flex;justify-content:space-between;align-items:baseline;gap:24px;font-size:42px;padding:10px 0}
+.sh .tr b{font-weight:700;font-size:50px}.sh .tr.hl{color:#F2C94C}
+.sh .nt{font-size:32px;color:#C9D3EA;margin:0;text-align:center}
+.av{background:#FFD23F;color:#1B1B3A;font-family:'Baloo 2',Heebo,sans-serif}
+.av .dots span{position:absolute;border-radius:50%}
+.av .in{position:relative;height:100%;box-sizing:border-box;padding:90px 70px 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px}
+.av .pill{background:#1B1B3A;color:#FFD23F;border-radius:999px;padding:14px 40px;font-size:40px;font-weight:800;letter-spacing:.06em}
+.av h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:170px;line-height:.9;color:#E4572E;text-shadow:8px 8px 0 #1B1B3A}
+.av .heb{font-family:'Frank Ruhl Libre',serif;font-size:80px;color:#1B1B3A;font-weight:700}
+.av .when{background:#fff;border:8px solid #1B1B3A;border-radius:48px;padding:30px 60px;transform:rotate(-2deg);box-shadow:14px 14px 0 #1B1B3A}
+.av .when p{margin:0;font-size:46px;font-weight:600}.av .when b{display:block;font-size:150px;line-height:1;font-weight:800;color:#2E86AB}
+.av .tag2{font-size:48px;font-weight:600;margin:0;line-height:1.25}
+.av .stars{font-size:70px;letter-spacing:30px;color:#E4572E}
 .rule{flex:1;height:2px;background:rgba(242,201,76,.5)}
 .tag{font-size:30px;font-weight:500;color:#F2C94C;margin:0}
 .kicker{font-size:30px;font-weight:700;letter-spacing:.14em;color:#F2C94C;margin:0 0 8px}
@@ -71,7 +86,7 @@ h1{font-family:'Frank Ruhl Libre',serif;font-size:92px;line-height:1.05;margin:0
 <script>
 (function(){
 var P=new URLSearchParams(location.search), stage=document.getElementById('stage');
-var DUR={welcome:15000,times:15000,notice:10000,poster:12000,questions:12000,sponsor:8000};
+var DUR={welcome:15000,times:15000,shabbos:15000,avos:12000,notice:10000,poster:12000,questions:12000,sponsor:8000};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fit(){
   var W=innerWidth,H=innerHeight;
@@ -112,6 +127,15 @@ function crop(src,c,bw,bh,mode){
   return {w:w,h:h,img:'<img src="'+esc(src)+'" alt="" style="width:'+(c[4]||1414)*s+'px;left:'+(-c[0]*s+(mode==='cover'?(bw-w)/2:0))+'px;top:'+(-c[1]*s+(mode==='cover'?(bh-h)/2:0))+'px">'};
 }
 var R={
+  shabbos:function(d){
+    function sec(x){return '<div class="sec"><p class="ch">'+esc(x.title)+'</p>'+x.rows.map(function(r){return '<div class="tr'+(r.hl?' hl':'')+'"><span>'+esc(r.label)+'</span><b>'+esc(r.time)+'</b></div>'}).join('')+'</div>'}
+    return '<div class="pad sh">'+top()+head(d.kicker||'SHABBOS DAVENING',d.title,d.sub)+(d.heb?'<p class="heb" dir="rtl" style="margin-top:-24px">'+esc(d.heb)+'</p>':'')+(d.sections||[]).map(sec).join('')+(d.notes||[]).map(function(n){return '<p class="nt">'+esc(n)+'</p>'}).join('')+'<p class="foot">Gut Shabbos · toraschaim.org.uk</p></div>';
+  },
+  avos:function(d){
+    var c=['#E4572E','#2E86AB','#76B041','#1B1B3A','#fff','#E4572E','#2E86AB','#76B041','#fff','#2E86AB','#E4572E','#76B041'],dots='';
+    var sd=7;function rnd(){sd=(sd*9301+49297)%233280;return sd/233280}for(var k=0;k<34;k++){var sz=26+Math.round(rnd()*80),x=Math.round(rnd()*1040),y=Math.round(rnd()*1880);dots+='<span style="width:'+sz+'px;height:'+sz+'px;left:'+x+'px;top:'+y+'px;background:'+c[k%c.length]+';opacity:.3"></span>'}
+    return '<div class="dots">'+dots+'</div><div class="in"><div class="pill">'+esc(d.kicker||'MOTZEI SHABBOS')+'</div><h1>Avos<br>u\'Bonim</h1><p class="heb" dir="rtl">אבות ובנים</p><div class="when"><p>'+esc(d.day||'Motzei Shabbos')+'</p><b>'+esc(d.time)+'</b><p>'+esc(d.place||'at Toras Chaim')+'</p></div><p class="tag2">'+esc(d.text||'Fathers and sons learning together. Bring your Abba!')+'</p><div class="stars">★★★</div></div>';
+  },
   welcome:function(d){
     return '<div class="pad"><div class="lg">'+mark()+'</div><h1>'+esc(d.title||'Welcome to Toras Chaim')+'</h1><p class="bigclock clk"></p><p class="dl"></p><div class="zm"></div></div>';
   },
@@ -144,11 +168,11 @@ var slides=[],i=-1,timer;
 function build(){
   stage.innerHTML='';
   var S=window.SLIDES||{},all=(S.slides||[]).filter(function(d){return R[d.type]});
-  var tim=all.filter(function(d){return d.type==='times'}),rest=all.filter(function(d){return d.type!=='times'}),every=S.timesEvery||4,seq=[];
+  var RT=['times','shabbos'],tim=all.filter(function(d){return RT.indexOf(d.type)>=0}),rest=all.filter(function(d){return RT.indexOf(d.type)<0}),every=S.timesEvery||4,seq=[];
   if(P.get('slide')!==null||!tim.length)seq=all;else{rest.forEach(function(d,k){if(k%every===0)seq=seq.concat(tim);seq.push(d)});if(!rest.length)seq=tim}
   if(!seq.some(function(d){return d.type==='welcome'}))seq.unshift({type:'welcome'});
   slides=seq.map(function(d){
-    var el=document.createElement('div');el.className='slide'+(d.type==='questions'?' kids':'')+(d.type==='sponsor'?' sponsor':'')+(d.type==='welcome'?' wl':'');
+    var el=document.createElement('div');el.className='slide'+(d.type==='questions'?' kids':'')+(d.type==='sponsor'?' sponsor':'')+(d.type==='welcome'?' wl':'')+(d.type==='avos'?' av':'');
     try{el.innerHTML=R[d.type](d)}catch(e){el.innerHTML=''}
     stage.appendChild(el);return {el:el,ms:d.seconds?d.seconds*1000:DUR[d.type]};
   });
