@@ -134,7 +134,7 @@ var R={
   avos:function(d){
     var c=['#E4572E','#2E86AB','#76B041','#1B1B3A','#fff','#E4572E','#2E86AB','#76B041','#fff','#2E86AB','#E4572E','#76B041'],dots='';
     var sd=7;function rnd(){sd=(sd*9301+49297)%233280;return sd/233280}for(var k=0;k<34;k++){var sz=26+Math.round(rnd()*80),x=Math.round(rnd()*1040),y=Math.round(rnd()*1880);dots+='<span style="width:'+sz+'px;height:'+sz+'px;left:'+x+'px;top:'+y+'px;background:'+c[k%c.length]+';opacity:.3"></span>'}
-    return '<div class="dots">'+dots+'</div><div class="in"><div class="pill">'+esc(d.kicker||'MOTZEI SHABBOS')+'</div><h1>Avos<br>u\'Bonim</h1><p class="heb" dir="rtl">אבות ובנים</p><div class="when"><p>'+esc(d.day||'Motzei Shabbos')+'</p><b>'+esc(d.time)+'</b><p>'+esc(d.place||'at Toras Chaim')+'</p></div><p class="tag2">'+esc(d.text||'Fathers and sons learning together. Bring your Abba!')+'</p><div class="stars">★★★</div></div>';
+    return '<div class="dots">'+dots+'</div><div class="in"><div class="pill">'+esc(d.kicker||'MOTZEI SHABBOS')+'</div><h1>Avos<br>u\'Bonim</h1><p class="heb" dir="rtl">אבות ובנים</p><div class="when"><p>'+esc(d.day||'Motzei Shabbos')+'</p><b>'+esc(d.time)+'</b><p>'+esc(d.place||'at Toras Chaim')+'</p></div><p class="tag2">'+esc(d.text||'Fathers and kids learning together. Bring your Dad!')+'</p><div class="stars">★★★</div></div>';
   },
   welcome:function(d){
     return '<div class="pad"><div class="lg">'+mark()+'</div><h1>'+esc(d.title||'Welcome to Toras Chaim')+'</h1><p class="bigclock clk"></p><p class="dl"></p><div class="zm"></div></div>';
