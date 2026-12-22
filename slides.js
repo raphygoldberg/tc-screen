@@ -4,7 +4,7 @@ window.SLIDES = {
   "slides": [
     {
       "type": "times",
-      "tag": "5–10 Teves",
+      "tag": "10–15 Teves",
       "kicker": "WEEKDAY DAVENING",
       "title": "This week's times",
       "sub": "Sunday 20 – Friday 25 December",

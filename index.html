@@ -15,6 +15,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 .top{display:flex;align-items:center;gap:24px}
 .top img{height:96px;background:#fff;border-radius:18px;padding:10px 18px}
 .wm{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:64px;color:#fff;line-height:1}.wm i{font-style:normal;color:#C9D3EA}.sponsor .wm{font-size:110px}
+.now{text-align:right;line-height:1}.now b{display:block;font-size:60px;font-weight:700;color:#F2C94C}.now span{display:block;font-size:24px;color:#C9D3EA;margin-top:6px}
+.wl .pad{align-items:center;text-align:center;gap:36px}
+.wl .lg{background:#fff;border-radius:36px;padding:36px 48px}.wl .lg img{height:300px;display:block}
+.wl h1{font-size:96px}.bigclock{font-size:220px;font-weight:700;line-height:.9;letter-spacing:-.02em;margin:0}
+.dl{font-size:40px;margin:0;color:#C9D3EA}.dl b{color:#fff;font-weight:500}
+.zm{width:100%;box-sizing:border-box;background:rgba(255,255,255,.07);border-radius:28px;padding:30px 40px;text-align:left}
+.zg{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.zr{display:flex;justify-content:space-between;font-size:34px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}.zr b{font-weight:700}
+.zn{font-size:22px;color:#8FA0C6;margin:14px 0 0}
 .rule{flex:1;height:2px;background:rgba(242,201,76,.5)}
 .tag{font-size:30px;font-weight:500;color:#F2C94C;margin:0}
 .kicker{font-size:30px;font-weight:700;letter-spacing:.14em;color:#F2C94C;margin:0 0 8px}
@@ -51,8 +59,8 @@ h1{font-family:'Frank Ruhl Libre',serif;font-size:92px;line-height:1.05;margin:0
 .cap{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);white-space:nowrap;background:rgba(5,17,46,.85);border:2px solid rgba(242,201,76,.5);border-radius:999px;padding:20px 44px;font-size:36px;font-weight:500}
 .sponsor{background:#F7F3E8;color:#0B1F4D}
 .sponsor .pad{align-items:center;text-align:center;justify-content:center}
-.sponsor .logo{background:#0B1F4D;border-radius:36px;padding:34px 48px}
-.sponsor .logo img{height:170px;display:block}
+.sponsor .logo{background:#fff;border-radius:36px;padding:34px 48px}
+.sponsor .logo img{height:300px;display:block}
 .sponsor .kicker{color:#9A7413}
 .sponsor h1{font-size:110px}
 .sponsor .ct{color:#2E3B5C}
@@ -63,7 +71,7 @@ h1{font-family:'Frank Ruhl Libre',serif;font-size:92px;line-height:1.05;margin:0
 <script>
 (function(){
 var P=new URLSearchParams(location.search), stage=document.getElementById('stage');
-var DUR={times:15000,notice:10000,poster:12000,questions:12000,sponsor:8000};
+var DUR={welcome:15000,times:15000,notice:10000,poster:12000,questions:12000,sponsor:8000};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fit(){
   var W=innerWidth,H=innerHeight;
@@ -74,7 +82,29 @@ function fit(){
 addEventListener('resize',fit);fit();
 function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function mark(){return window.TC_LOGO?'<img src="'+window.TC_LOGO+'" alt="Toras Chaim">':'<span class="wm" dir="rtl">תורת <i>חיים</i></span>'}
-function top(tag){return '<div class="top">'+mark()+'<div class="rule"></div>'+(tag?'<p class="tag">'+esc(tag)+'</p>':'')+'</div>'}
+function top(){return '<div class="top">'+mark()+'<div class="rule"></div><div class="now"><b class="clk"></b><span class="dt"></span></div></div>'}
+var LOC=null;
+function hc(){return window.hebcal&&window.hebcal.Zmanim?window.hebcal:null}
+function hm(t){return t&&!isNaN(t)?t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'}):'—'}
+function zmanimHtml(){
+  var H=hc();if(!H)return '';
+  if(!LOC)LOC=new H.Location(51.5856,-0.2285,false,'Europe/London','Hendon','GB');
+  var z=new H.Zmanim(LOC,new Date(),false);
+  var L=[['Alos Hashachar',z.alotHaShachar()],['Netz (sunrise)',z.sunrise()],['Sof zman Shema (MA)',z.sofZmanShmaMGA()],['Sof zman Shema (GRA)',z.sofZmanShma()],['Sof zman Tefillah',z.sofZmanTfilla()],['Chatzos',z.chatzot()],['Mincha Gedolah',z.minchaGedola()],['Plag Hamincha',z.plagHaMincha()],['Shkiah (sunset)',z.sunset()],['Tzeis Hakochavim',z.tzeit(8.5)]];
+  return '<div class="zg">'+L.map(function(x){return '<div class="zr"><span>'+x[0]+'</span><b>'+hm(x[1])+'</b></div>'}).join('')+'</div>';
+}
+function hebDate(){var H=hc();if(!H)return '';var hd=new H.HDate(new Date());var p='';try{var r=new H.Sedra(hd.getFullYear(),false).lookup(hd);if(r&&r.parsha&&!r.chag)p='Parshas '+r.parsha.join('-')}catch(e){}return {heb:hd.renderGematriya().replace(/[\u0591-\u05C7]/g,''),eng:hd.render('en'),parsha:p}}
+function tick(){
+  var n=new Date(),t=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dt=n.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  stage.querySelectorAll('.clk').forEach(function(e){e.textContent=t});
+  stage.querySelectorAll('.dt').forEach(function(e){e.textContent=dt});
+  var key=n.toDateString();
+  if(tick.k!==key){tick.k=key;var h=hebDate(),z=zmanimHtml(),long=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    stage.querySelectorAll('.dl').forEach(function(e){e.innerHTML='<b>'+long+'</b>'+(h?'<br><span dir="rtl">'+h.heb+'</span>'+(h.parsha?' · '+h.parsha:''):'')});
+    stage.querySelectorAll('.zm').forEach(function(e){e.innerHTML=z?z+'<p class="zn">Calculated zmanim for Hendon. Davening times are as published by the shul.</p>':'';e.style.display=z?'':'none'});
+  }
+}
+setInterval(tick,10000);
 function head(k,t,sub){return '<div>'+(k?'<p class="kicker">'+esc(k)+'</p>':'')+'<h1>'+esc(t)+'</h1>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+'</div>'}
 function crop(src,c,bw,bh,mode){
   var s=mode==='cover'?Math.max(bw/c[2],bh/c[3]):Math.min(bw/c[2],bh/c[3]);
@@ -82,6 +112,9 @@ function crop(src,c,bw,bh,mode){
   return {w:w,h:h,img:'<img src="'+esc(src)+'" alt="" style="width:'+(c[4]||1414)*s+'px;left:'+(-c[0]*s+(mode==='cover'?(bw-w)/2:0))+'px;top:'+(-c[1]*s+(mode==='cover'?(bh-h)/2:0))+'px">'};
 }
 var R={
+  welcome:function(d){
+    return '<div class="pad"><div class="lg">'+mark()+'</div><h1>'+esc(d.title||'Welcome to Toras Chaim')+'</h1><p class="bigclock clk"></p><p class="dl"></p><div class="zm"></div></div>';
+  },
   times:function(d){
     var t=today(),rows=d.rows.map(function(r){return '<div class="tt r'+(r.date===t?' today':'')+'"><div><div class="d">'+esc(r.day)+'</div><div class="n">'+esc(r.note||'')+'</div></div><div class="v">'+esc(r.shacharis||'—')+'</div><div class="v">'+esc(r.mincha||'—')+'</div><div class="v">'+esc(r.maariv||'—')+'</div></div>'}).join('');
     var erev=d.erev?'<div class="erev"><p class="ch">'+esc(d.erev.title)+'</p><p>'+d.erev.lines.map(esc).join('<br>')+'</p></div>':'';
@@ -110,11 +143,16 @@ var R={
 var slides=[],i=-1,timer;
 function build(){
   stage.innerHTML='';
-  slides=((window.SLIDES||{}).slides||[]).filter(function(d){return R[d.type]}).map(function(d){
-    var el=document.createElement('div');el.className='slide'+(d.type==='questions'?' kids':'')+(d.type==='sponsor'?' sponsor':'');
+  var S=window.SLIDES||{},all=(S.slides||[]).filter(function(d){return R[d.type]});
+  var tim=all.filter(function(d){return d.type==='times'}),rest=all.filter(function(d){return d.type!=='times'}),every=S.timesEvery||4,seq=[];
+  if(P.get('slide')!==null||!tim.length)seq=all;else{rest.forEach(function(d,k){if(k%every===0)seq=seq.concat(tim);seq.push(d)});if(!rest.length)seq=tim}
+  if(!seq.some(function(d){return d.type==='welcome'}))seq.unshift({type:'welcome'});
+  slides=seq.map(function(d){
+    var el=document.createElement('div');el.className='slide'+(d.type==='questions'?' kids':'')+(d.type==='sponsor'?' sponsor':'')+(d.type==='welcome'?' wl':'');
     try{el.innerHTML=R[d.type](d)}catch(e){el.innerHTML=''}
     stage.appendChild(el);return {el:el,ms:d.seconds?d.seconds*1000:DUR[d.type]};
   });
+  tick.k=null;tick();
   var only=P.get('slide');
   if(only!==null&&slides[+only]){slides[+only].el.classList.add('on');return}
   next();
@@ -129,7 +167,9 @@ function load(cb){
   var s=document.createElement('script');s.src='slides.js?v='+Date.now();
   s.onload=cb;s.onerror=cb;document.head.appendChild(s);
 }
-var a=document.createElement('script');a.src='assets.js';a.onload=function(){load(build)};a.onerror=function(){load(build)};document.head.appendChild(a);
+var pend=2;function done(){if(--pend===0)load(build)}
+var a=document.createElement('script');a.src='assets.js';a.onload=a.onerror=done;document.head.appendChild(a);
+var h=document.createElement('script');h.src='https://cdn.jsdelivr.net/npm/@hebcal/core@5.10.1/dist/bundle.min.js';h.onload=h.onerror=done;document.head.appendChild(h);
 setTimeout(function(){location.reload()},30*60*1000);
 })();
 </script>
