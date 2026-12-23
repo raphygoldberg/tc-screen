@@ -1,6 +1,7 @@
 window.SLIDES = {
-  "built": "2026-12-22",
+  "built": "2026-12-23",
   "source": "Toras Chaim Weekly Newsletter, Parshas Vayigash (issue 31)",
+  "events": [],
   "slides": [
     {
       "type": "times",
@@ -20,27 +21,16 @@ window.SLIDES = {
     },
     {
       "type": "shabbos",
-      "kicker": "SHABBOS · 19 DECEMBER · 9 TEVES",
-      "title": "Parshas Vayigash",
-      "heb": "פרשת ויגש",
+      "kicker": "SHABBOS · 26 DECEMBER · 16 TEVES",
+      "title": "Parshas Vayechi",
+      "heb": "פרשת ויחי",
       "sections": [
         {"title": "EREV SHABBOS", "rows": [
-          {"label": "Mincha & Kabbolas Shabbos", "time": "15:36"},
-          {"label": "Candle lighting", "time": "15:36", "hl": true}
-        ]},
-        {"title": "SHABBOS", "rows": [
-          {"label": "Shacharis, then Kiddush", "time": "09:00"},
-          {"label": "Youth Minyan", "time": "09:30"},
-          {"label": "Mincha, then Seudah Shlishis", "time": "15:36"},
-          {"label": "Maariv & Motzei Shabbos", "time": "16:51", "hl": true},
-          {"label": "Avos u'Bonim", "time": "17:50"}
+          {"label": "Mincha & Kabbolas Shabbos", "time": "15:40"},
+          {"label": "Candle lighting", "time": "15:40", "hl": true}
         ]}
       ],
-      "notes": ["Anim Zemiros led by Isaac Finger"]
-    },
-    {
-      "type": "avos",
-      "time": "17:50"
+      "notes": ["Shabbos day times will follow in Friday's newsletter"]
     },
     {
       "type": "notice",
