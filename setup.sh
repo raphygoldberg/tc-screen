@@ -4,6 +4,13 @@
 URL="https://raphygoldberg.github.io/tc-screen/"
 echo "== Setting up the Toras Chaim screen =="
 
+echo "0. Web browser (installing if needed, can take a few minutes)"
+if ! command -v chromium >/dev/null && ! command -v chromium-browser >/dev/null; then
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq chromium || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq chromium-browser
+fi
+command -v chromium >/dev/null || command -v chromium-browser >/dev/null || { echo "!! Could not install the browser. Stopping here, nothing restarted."; exit 1; }
+
 echo "1. Slideshow opens full screen at start-up"
 cat > "$HOME/kiosk.sh" <<EOF
 #!/bin/bash
