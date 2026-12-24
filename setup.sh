@@ -7,12 +7,15 @@ echo "== Setting up the Toras Chaim screen =="
 echo "1. Slideshow opens full screen at start-up"
 cat > "$HOME/kiosk.sh" <<EOF
 #!/bin/bash
+exec 9>/tmp/tc-kiosk.lock
+flock -n 9 || exit 0
+echo "\$(date) kiosk start" >> \$HOME/kiosk.log
 B=\$(command -v chromium || command -v chromium-browser)
 sleep 5
 while true; do
   "\$B" --kiosk --noerrdialogs --disable-infobars --no-first-run \\
     --disable-session-crashed-bubble --disable-features=Translate \\
-    --check-for-update-interval=31536000 --password-store=basic --incognito "$URL"
+    --check-for-update-interval=31536000 --password-store=basic --incognito "$URL" >> \$HOME/kiosk.log 2>&1
   sleep 5
 done
 EOF
@@ -21,6 +24,8 @@ mkdir -p "$HOME/.config/labwc"
 echo "$HOME/kiosk.sh &" > "$HOME/.config/labwc/autostart"
 mkdir -p "$HOME/.config/lxsession/LXDE-pi"
 printf '@xset s off\n@xset -dpms\n@%s\n' "$HOME/kiosk.sh" > "$HOME/.config/lxsession/LXDE-pi/autostart"
+mkdir -p "$HOME/.config/autostart"
+printf '[Desktop Entry]\nType=Application\nName=Toras Chaim screen\nExec=%s\nX-GNOME-Autostart-enabled=true\n' "$HOME/kiosk.sh" > "$HOME/.config/autostart/tc-screen.desktop"
 
 echo "2. Screen never blanks"
 sudo raspi-config nonint do_blanking 1 || true
@@ -40,6 +45,7 @@ fi
 echo "5. Restart every night at 04:00"
 ( sudo crontab -l 2>/dev/null | grep -v "shutdown -r" ; echo "0 4 * * * /sbin/shutdown -r now" ) | sudo crontab -
 
+echo "-- Check: desktop=$(pgrep -l -x 'labwc|wayfire|Xorg' | awk '{print $2}' | tr '\n' ' ') browser=$(command -v chromium || command -v chromium-browser || echo MISSING)"
 echo "== All done. Restarting in 10 seconds =="
 sleep 10
 sudo reboot
