@@ -1,23 +1,23 @@
 window.SLIDES = {
-  "built": "2026-12-23",
-  "source": "Toras Chaim Weekly Newsletter, Parshas Vayigash (issue 31)",
+  "built": "2026-12-24",
+  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec",
   "events": [],
   "slides": [
     {
       "type": "times",
-      "tag": "10–15 Teves",
       "kicker": "WEEKDAY DAVENING",
-      "title": "This week's times",
-      "sub": "Sunday 20 – Friday 25 December",
+      "title": "Next week's times",
+      "sub": "Sunday 27 December – Friday 1 January",
       "rows": [
-        {"date": "2026-12-20", "day": "Sunday", "note": "Asara B'Teves", "shacharis": "08:00", "mincha": "15:30"},
-        {"date": "2026-12-21", "day": "Monday", "note": "Tallis 06:48", "shacharis": "06:45", "mincha": "15:40", "maariv": "21:00"},
-        {"date": "2026-12-22", "day": "Tuesday", "note": "Tallis 06:48", "shacharis": "06:45", "mincha": "15:40"},
-        {"date": "2026-12-23", "day": "Wednesday", "note": "Tallis 06:49", "shacharis": "06:45", "mincha": "15:40"},
-        {"date": "2026-12-24", "day": "Thursday", "note": "Tallis 06:49", "shacharis": "06:45", "mincha": "15:40", "maariv": "21:00"},
-        {"date": "2026-12-25", "day": "Friday", "note": "Bank Holiday", "shacharis": "08:00"}
+        {"date": "2026-12-27", "day": "Sunday", "note": "17 Teves", "shacharis": "08:00", "mincha": "15:45"},
+        {"date": "2026-12-28", "day": "Monday", "note": "Bank Holiday", "shacharis": "08:00", "mincha": "15:45"},
+        {"date": "2026-12-29", "day": "Tuesday", "note": "19 Teves", "shacharis": "07:45", "mincha": "15:45"},
+        {"date": "2026-12-30", "day": "Wednesday", "note": "20 Teves", "shacharis": "07:45", "mincha": "15:45"},
+        {"date": "2026-12-31", "day": "Thursday", "note": "21 Teves", "shacharis": "07:45", "mincha": "15:45"},
+        {"date": "2027-01-01", "day": "Friday", "note": "Bank Holiday", "shacharis": "08:00"}
       ],
-      "erev": {"title": "EREV SHABBOS, FRIDAY 25 DECEMBER", "lines": ["Candle lighting 15:40", "Mincha & Kabbolos Shabbos 15:40"]}
+      "erev": {"title": "EREV SHABBOS, FRIDAY 1 JANUARY", "lines": ["Candle lighting 15:46", "Mincha & Kabbolos Shabbos 15:46"]},
+      "foot": "Please make an extra effort to come to minyan, especially in the afternoons, as many people are away"
     },
     {
       "type": "shabbos",
@@ -28,27 +28,42 @@ window.SLIDES = {
         {"title": "EREV SHABBOS", "rows": [
           {"label": "Mincha & Kabbolas Shabbos", "time": "15:40"},
           {"label": "Candle lighting", "time": "15:40", "hl": true}
+        ]},
+        {"title": "SHABBOS", "rows": [
+          {"label": "Shacharis, then Kiddush", "time": "09:00"},
+          {"label": "Mincha, then Seudah Shlishis", "time": "15:40"},
+          {"label": "Maariv & Motzei Shabbos", "time": "16:55", "hl": true},
+          {"label": "Avos u'Bonim", "time": "17:55"}
         ]}
       ],
-      "notes": ["Shabbos day times will follow in Friday's newsletter"]
+      "notes": ["Anim Zemiros led by Yoni Meghnagi"]
+    },
+    {
+      "type": "avos",
+      "time": "17:55"
+    },
+    {
+      "type": "poster",
+      "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/5754f99d-eb0d-0976-f41d-230e54af2a97.png",
+      "crop": [0, 0, 1414, 2000, 1414],
+      "caption": "This Sunday, 27 December, from 8am"
+    },
+    {
+      "type": "notice",
+      "kicker": "THIS SHABBOS",
+      "title": "Kiddush & Seudah Shlishis",
+      "cards": [
+        {"style": "light", "head": "KIDDUSH", "text": "Kiddush this week is sponsored by Mr Epstein on the occasion of his birthday"},
+        {"style": "light", "head": "SEUDAH SHLISHIS", "text": "Shiur: Working restfully. The seudah is not yet sponsored. Speak to Hannah Lowinger or email info@toraschaim.org.uk"}
+      ]
     },
     {
       "type": "notice",
       "kicker": "MAZEL TOV",
       "title": "Mazel Tov!",
       "cards": [
-        {"style": "light", "head": "ON THE FORTHCOMING MARRIAGE", "text": "Suzanne & Mark Asherson on the forthcoming marriage of their daughter Devorah to Eli Russell"},
-        {"style": "light", "head": "25TH WEDDING ANNIVERSARY", "text": "Estee & Avi Barr on the occasion of their 25th wedding anniversary"}
-      ]
-    },
-    {
-      "type": "notice",
-      "kicker": "WELCOME",
-      "title": "Welcome to our new members",
-      "cards": [
-        {"big": "Yoni and Tali Benarroch"},
-        {"big": "Sophie Dunoff"},
-        {"big": "Benjy and Tamara Kramer"}
+        {"style": "light", "head": "ON THE RECENT MARRIAGE", "text": "Suzanne and Mark Asherson on the recent marriage of their daughter Devorah to Eli Russell"},
+        {"style": "light", "head": "ON THE RECENT MARRIAGE", "text": "Ruth Wagner on her recent marriage to Julian Low"}
       ]
     },
     {
@@ -56,7 +71,19 @@ window.SLIDES = {
       "kicker": "ADVANCE NOTICE",
       "title": "Rabbi Blau away",
       "cards": [
-        {"style": "light", "head": "28 DECEMBER – 5 JANUARY INCLUSIVE", "text": "Please note Rabbi Blau will be away on leave. More details to follow."}
+        {"style": "light", "head": "28 DECEMBER – 5 JANUARY INCLUSIVE", "text": "Rabbi Blau will be away on leave."},
+        {"head": "SHAILOS DURING THE ROV'S LEAVE", "text": "Message Shailatext on 07403939613. They can also advise where to take any physical shailos."}
+      ]
+    },
+    {
+      "type": "notice",
+      "kicker": "REGULAR SHIURIM",
+      "title": "Back on Monday 11 January",
+      "cards": [
+        {"big": "Delving into the Daf"},
+        {"big": "Parsha Pearls"},
+        {"big": "Ladies' Shiur"},
+        {"text": "The regular shiurim recommence from Monday 11 January 2027"}
       ]
     },
     {
@@ -64,54 +91,9 @@ window.SLIDES = {
       "kicker": "YAHRZEIT",
       "title": "Chaim Arukim",
       "cards": [
-        {"style": "dark", "heb": "חיים ארוכים", "text": "Raphy Burns on the yahrzeit of his father, 12 Teves"}
+        {"style": "dark", "heb": "חיים ארוכים", "text": "Wayne Birnbaum on the yahrzeit of his mother, 19 Teves"},
+        {"style": "dark", "text": "Rivka Persoff on the yahrzeit of her mother, 21 Teves"}
       ]
-    },
-    {
-      "type": "questions",
-      "title": "Vayigash",
-      "sub": "Questions 1–5",
-      "start": 1,
-      "qs": [
-        "Which brother stepped forward to plead with Yosef to let Binyamin go home?",
-        "What were the first words Yosef said when he revealed who he was?",
-        "Why did Yosef tell his brothers not to be upset that they had sold him?",
-        "What did Yosef send that finally convinced Yaakov the news was true?",
-        "What did Binyamin receive that was more than what his brothers got?"
-      ]
-    },
-    {
-      "type": "questions",
-      "title": "Vayigash",
-      "sub": "Questions 6–10",
-      "start": 6,
-      "qs": [
-        "Where did Yaakov stop to bring korbanos, and what did Hashem tell him there?",
-        "Why did Yaakov send Yehudah ahead of everyone to Goshen?",
-        "What did Yosef do when he finally saw his father again?",
-        "What job did the brothers tell Pharaoh they had, and how did it help them?",
-        "How old did Yaakov tell Pharaoh he was?"
-      ]
-    },
-    {
-      "type": "poster",
-      "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/9785e375-0813-d4ed-fd8c-dafe47fe1b92.png",
-      "crop": [85, 261, 583, 825, 1414]
-    },
-    {
-      "type": "poster",
-      "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/9785e375-0813-d4ed-fd8c-dafe47fe1b92.png",
-      "crop": [738, 251, 591, 835, 1414]
-    },
-    {
-      "type": "poster",
-      "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/9785e375-0813-d4ed-fd8c-dafe47fe1b92.png",
-      "crop": [85, 1146, 585, 779, 1414]
-    },
-    {
-      "type": "poster",
-      "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/9785e375-0813-d4ed-fd8c-dafe47fe1b92.png",
-      "crop": [739, 1146, 570, 806, 1414]
     },
     {
       "type": "sponsor",
