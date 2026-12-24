@@ -52,6 +52,24 @@ fi
 echo "5. Restart every night at 04:00"
 ( sudo crontab -l 2>/dev/null | grep -v "shutdown -r" ; echo "0 4 * * * /sbin/shutdown -r now" ) | sudo crontab -
 
+echo "6. Make the TV switch to the Pi (HDMI-CEC)"
+command -v cec-ctl >/dev/null || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq v4l-utils
+cat > "$HOME/tc-cec.sh" <<'CECEOF'
+#!/bin/bash
+# $1 = "wake" also asks the TV to turn on; otherwise it only asks the TV to switch to the Pi's input.
+for d in /dev/cec0 /dev/cec1; do
+  [ -e "$d" ] || continue
+  cec-ctl -d "$d" --playback -o TorasChaim >/dev/null 2>&1
+  pa=$(cec-ctl -d "$d" 2>/dev/null | awk '/Physical Address/{print $NF; exit}')
+  if [ -z "$pa" ] || [ "$pa" = "f.f.f.f" ]; then continue; fi
+  [ "$1" = "wake" ] && cec-ctl -d "$d" --to 0 --image-view-on >/dev/null 2>&1
+  cec-ctl -d "$d" --to 0 --active-source phys-addr="$pa" >/dev/null 2>&1
+done
+CECEOF
+chmod +x "$HOME/tc-cec.sh"
+( crontab -l 2>/dev/null | grep -v tc-cec.sh ; echo "@reboot sleep 40 && $HOME/tc-cec.sh wake" ; echo "*/5 * * * * $HOME/tc-cec.sh" ) | crontab -
+"$HOME/tc-cec.sh" wake
+
 echo "-- Check: desktop=$(pgrep -l -x 'labwc|wayfire|Xorg' | awk '{print $2}' | tr '\n' ' ') browser=$(command -v chromium || command -v chromium-browser || echo MISSING)"
 echo "== All done. Restarting in 10 seconds =="
 sleep 10
