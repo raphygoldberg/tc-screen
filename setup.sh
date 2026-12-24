@@ -1,0 +1,45 @@
+#!/bin/bash
+# Toras Chaim shul screen: one-off setup for the Raspberry Pi.
+# Run with:  curl -sL https://raphygoldberg.github.io/tc-screen/setup.sh | bash
+URL="https://raphygoldberg.github.io/tc-screen/"
+echo "== Setting up the Toras Chaim screen =="
+
+echo "1. Slideshow opens full screen at start-up"
+cat > "$HOME/kiosk.sh" <<EOF
+#!/bin/bash
+B=\$(command -v chromium || command -v chromium-browser)
+sleep 5
+while true; do
+  "\$B" --kiosk --noerrdialogs --disable-infobars --no-first-run \\
+    --disable-session-crashed-bubble --disable-features=Translate \\
+    --check-for-update-interval=31536000 --password-store=basic --incognito "$URL"
+  sleep 5
+done
+EOF
+chmod +x "$HOME/kiosk.sh"
+mkdir -p "$HOME/.config/labwc"
+echo "$HOME/kiosk.sh &" > "$HOME/.config/labwc/autostart"
+mkdir -p "$HOME/.config/lxsession/LXDE-pi"
+printf '@xset s off\n@xset -dpms\n@%s\n' "$HOME/kiosk.sh" > "$HOME/.config/lxsession/LXDE-pi/autostart"
+
+echo "2. Screen never blanks"
+sudo raspi-config nonint do_blanking 1 || true
+
+echo "3. Standard 1080p picture, even if the TV doesn't identify itself"
+CMD=/boot/firmware/cmdline.txt
+[ -f "$CMD" ] || CMD=/boot/cmdline.txt
+grep -q "video=HDMI-A-1" "$CMD" || sudo sed -i '1 s/$/ video=HDMI-A-1:1920x1080@60D/' "$CMD"
+
+echo "4. Tell the Pi the power supply can give 5A"
+if command -v rpi-eeprom-config >/dev/null; then
+  sudo rpi-eeprom-config > /tmp/bootconf.txt 2>/dev/null || true
+  grep -q "^PSU_MAX_CURRENT" /tmp/bootconf.txt || echo "PSU_MAX_CURRENT=5000" >> /tmp/bootconf.txt
+  sudo rpi-eeprom-config --apply /tmp/bootconf.txt >/dev/null 2>&1 || echo "   (skipped: couldn't update the power setting)"
+fi
+
+echo "5. Restart every night at 04:00"
+( sudo crontab -l 2>/dev/null | grep -v "shutdown -r" ; echo "0 4 * * * /sbin/shutdown -r now" ) | sudo crontab -
+
+echo "== All done. Restarting in 10 seconds =="
+sleep 10
+sudo reboot
