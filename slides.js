@@ -1,7 +1,9 @@
 window.SLIDES = {
-  "built": "2026-12-24",
+  "built": "2026-12-25",
   "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec",
+  "sources": ["2026-12-24 1843 newsletter.html"],
   "events": [],
+  "timesEvery": 4,
   "slides": [
     {
       "type": "times",
@@ -46,7 +48,7 @@ window.SLIDES = {
       "type": "poster",
       "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/5754f99d-eb0d-0976-f41d-230e54af2a97.png",
       "crop": [0, 0, 1414, 2000, 1414],
-      "caption": "This Sunday, 27 December, from 8am"
+      "caption": "This Sunday, 27 December, from 08:00"
     },
     {
       "type": "notice",
