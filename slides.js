@@ -1,6 +1,6 @@
 window.SLIDES = {
-  "built": "2026-12-25",
-  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec",
+  "built": "2026-12-27",
+  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec; tidied 27 Dec (no newer newsletter yet)",
   "sources": ["2026-12-24 1843 newsletter.html"],
   "events": [],
   "timesEvery": 4,
@@ -8,7 +8,7 @@ window.SLIDES = {
     {
       "type": "times",
       "kicker": "WEEKDAY DAVENING",
-      "title": "Next week's times",
+      "title": "This week's times",
       "sub": "Sunday 27 December – Friday 1 January",
       "rows": [
         {"date": "2026-12-27", "day": "Sunday", "note": "17 Teves", "shacharis": "08:00", "mincha": "15:45"},
@@ -23,50 +23,16 @@ window.SLIDES = {
     },
     {
       "type": "shabbos",
-      "kicker": "SHABBOS · 26 DECEMBER · 16 TEVES",
-      "title": "Parshas Vayechi",
-      "heb": "פרשת ויחי",
+      "kicker": "SHABBOS · 2 JANUARY · 23 TEVES",
+      "title": "Parshas Shemos",
+      "heb": "פרשת שמות",
       "sections": [
         {"title": "EREV SHABBOS", "rows": [
-          {"label": "Mincha & Kabbolas Shabbos", "time": "15:40"},
-          {"label": "Candle lighting", "time": "15:40", "hl": true}
-        ]},
-        {"title": "SHABBOS", "rows": [
-          {"label": "Shacharis, then Kiddush", "time": "09:00"},
-          {"label": "Mincha, then Seudah Shlishis", "time": "15:40"},
-          {"label": "Maariv & Motzei Shabbos", "time": "16:55", "hl": true},
-          {"label": "Avos u'Bonim", "time": "17:55"}
+          {"label": "Mincha & Kabbolas Shabbos", "time": "15:46"},
+          {"label": "Candle lighting", "time": "15:46", "hl": true}
         ]}
       ],
-      "notes": ["Anim Zemiros led by Yoni Meghnagi"]
-    },
-    {
-      "type": "avos",
-      "time": "17:55"
-    },
-    {
-      "type": "poster",
-      "src": "https://mcusercontent.com/56d59475d4e63ba1b376c9fc4/images/5754f99d-eb0d-0976-f41d-230e54af2a97.png",
-      "crop": [0, 0, 1414, 2000, 1414],
-      "caption": "This Sunday, 27 December, from 08:00"
-    },
-    {
-      "type": "notice",
-      "kicker": "THIS SHABBOS",
-      "title": "Kiddush & Seudah Shlishis",
-      "cards": [
-        {"style": "light", "head": "KIDDUSH", "text": "Kiddush this week is sponsored by Mr Epstein on the occasion of his birthday"},
-        {"style": "light", "head": "SEUDAH SHLISHIS", "text": "Shiur: Working restfully. The seudah is not yet sponsored. Speak to Hannah Lowinger or email info@toraschaim.org.uk"}
-      ]
-    },
-    {
-      "type": "notice",
-      "kicker": "MAZEL TOV",
-      "title": "Mazel Tov!",
-      "cards": [
-        {"style": "light", "head": "ON THE RECENT MARRIAGE", "text": "Suzanne and Mark Asherson on the recent marriage of their daughter Devorah to Eli Russell"},
-        {"style": "light", "head": "ON THE RECENT MARRIAGE", "text": "Ruth Wagner on her recent marriage to Julian Low"}
-      ]
+      "notes": ["Shabbos day times will follow in Friday's newsletter"]
     },
     {
       "type": "notice",
