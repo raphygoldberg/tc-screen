@@ -1,6 +1,6 @@
 window.SLIDES = {
-  "built": "2026-12-27",
-  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec; tidied 27 Dec (no newer newsletter yet)",
+  "built": "2026-12-30",
+  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec; tidied 30 Dec (no newer newsletter yet)",
   "sources": ["2026-12-24 1843 newsletter.html"],
   "events": [],
   "timesEvery": 4,
@@ -59,8 +59,7 @@ window.SLIDES = {
       "kicker": "YAHRZEIT",
       "title": "Chaim Arukim",
       "cards": [
-        {"style": "dark", "heb": "חיים ארוכים", "text": "Wayne Birnbaum on the yahrzeit of his mother, 19 Teves"},
-        {"style": "dark", "text": "Rivka Persoff on the yahrzeit of her mother, 21 Teves"}
+        {"style": "dark", "heb": "חיים ארוכים", "text": "Rivka Persoff on the yahrzeit of her mother, 21 Teves"}
       ]
     },
     {
