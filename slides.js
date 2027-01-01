@@ -1,6 +1,6 @@
 window.SLIDES = {
-  "built": "2026-12-30",
-  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec; tidied 30 Dec (no newer newsletter yet)",
+  "built": "2027-01-01",
+  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec; tidied 1 Jan (no newer newsletter yet)",
   "sources": ["2026-12-24 1843 newsletter.html"],
   "events": [],
   "timesEvery": 4,
@@ -52,14 +52,6 @@ window.SLIDES = {
         {"big": "Parsha Pearls"},
         {"big": "Ladies' Shiur"},
         {"text": "The regular shiurim recommence from Monday 11 January 2027"}
-      ]
-    },
-    {
-      "type": "notice",
-      "kicker": "YAHRZEIT",
-      "title": "Chaim Arukim",
-      "cards": [
-        {"style": "dark", "heb": "חיים ארוכים", "text": "Rivka Persoff on the yahrzeit of her mother, 21 Teves"}
       ]
     },
     {
