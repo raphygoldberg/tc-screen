@@ -1,7 +1,7 @@
 window.SLIDES = {
   "built": "2027-01-01",
-  "source": "Toras Chaim Weekly Newsletter, Parshas Shemos (issue 33), PDF sent by WhatsApp 1 Jan (not in the Inbox)",
-  "sources": ["WhatsApp: Shemos_January_2027_compressed.pdf"],
+  "source": "Toras Chaim Weekly Newsletter, Parshas Shemos (issue 33), email received 1 Jan 12:52 (same as the WhatsApp PDF)",
+  "sources": ["2027-01-01 1252 newsletter.html"],
   "events": [],
   "timesEvery": 4,
   "slides": [
