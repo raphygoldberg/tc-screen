@@ -1,25 +1,25 @@
 window.SLIDES = {
   "built": "2027-01-01",
-  "source": "Toras Chaim Weekly Newsletter, Parshas Vayechi (issue 32), corrected version sent 24 Dec; tidied 1 Jan (no newer newsletter yet)",
-  "sources": ["2026-12-24 1843 newsletter.html"],
+  "source": "Toras Chaim Weekly Newsletter, Parshas Shemos (issue 33), PDF sent by WhatsApp 1 Jan (not in the Inbox)",
+  "sources": ["WhatsApp: Shemos_January_2027_compressed.pdf"],
   "events": [],
   "timesEvery": 4,
   "slides": [
     {
       "type": "times",
       "kicker": "WEEKDAY DAVENING",
-      "title": "This week's times",
-      "sub": "Sunday 27 December – Friday 1 January",
+      "title": "Next week's times",
+      "sub": "Sunday 3 January – Friday 8 January",
       "rows": [
-        {"date": "2026-12-27", "day": "Sunday", "note": "17 Teves", "shacharis": "08:00", "mincha": "15:45"},
-        {"date": "2026-12-28", "day": "Monday", "note": "Bank Holiday", "shacharis": "08:00", "mincha": "15:45"},
-        {"date": "2026-12-29", "day": "Tuesday", "note": "19 Teves", "shacharis": "07:45", "mincha": "15:45"},
-        {"date": "2026-12-30", "day": "Wednesday", "note": "20 Teves", "shacharis": "07:45", "mincha": "15:45"},
-        {"date": "2026-12-31", "day": "Thursday", "note": "21 Teves", "shacharis": "07:45", "mincha": "15:45"},
-        {"date": "2027-01-01", "day": "Friday", "note": "Bank Holiday", "shacharis": "08:00"}
+        {"date": "2027-01-03", "day": "Sunday", "note": "24 Teves", "shacharis": "08:00", "mincha": "15:55"},
+        {"date": "2027-01-04", "day": "Monday", "note": "Tallis 06:51", "shacharis": "06:45", "mincha": "15:55"},
+        {"date": "2027-01-05", "day": "Tuesday", "note": "Tallis 06:51", "shacharis": "06:45", "mincha": "15:55"},
+        {"date": "2027-01-06", "day": "Wednesday", "note": "Tallis 06:50", "shacharis": "06:45", "mincha": "15:55"},
+        {"date": "2027-01-07", "day": "Thursday", "note": "Tallis 06:50", "shacharis": "06:45", "mincha": "15:55"},
+        {"date": "2027-01-08", "day": "Friday", "note": "Tallis 06:50", "shacharis": "06:45"}
       ],
-      "erev": {"title": "EREV SHABBOS, FRIDAY 1 JANUARY", "lines": ["Candle lighting 15:46", "Mincha & Kabbolos Shabbos 15:46"]},
-      "foot": "Please make an extra effort to come to minyan, especially in the afternoons, as many people are away"
+      "erev": {"title": "EREV SHABBOS, FRIDAY 8 JANUARY", "lines": ["Candle lighting 15:54", "Mincha & Kabbolos Shabbos 15:54"]},
+      "foot": "Evening Shiurim, followed by Maariv, will resume on Monday 11 January"
     },
     {
       "type": "shabbos",
@@ -30,17 +30,23 @@ window.SLIDES = {
         {"title": "EREV SHABBOS", "rows": [
           {"label": "Mincha & Kabbolas Shabbos", "time": "15:46"},
           {"label": "Candle lighting", "time": "15:46", "hl": true}
+        ]},
+        {"title": "SHABBOS", "rows": [
+          {"label": "Shacharis followed by Kiddush", "time": "09:00"},
+          {"label": "Mincha followed by Seudah Shlishis", "time": "15:46"},
+          {"label": "Maariv & Motzei Shabbos", "time": "17:01", "hl": true}
         ]}
       ],
-      "notes": ["Shabbos day times will follow in Friday's newsletter"]
+      "notes": ["Anim Zemiros led by Eli Minsky", "Shabbos Mevorchim Shevat · Molad: Thursday 23:55 and 5 chalakim"]
     },
+    {"type": "avos", "time": "18:00"},
     {
       "type": "notice",
-      "kicker": "ADVANCE NOTICE",
+      "kicker": "REMINDER",
       "title": "Rabbi Blau away",
       "cards": [
-        {"style": "light", "head": "28 DECEMBER – 5 JANUARY INCLUSIVE", "text": "Rabbi Blau will be away on leave."},
-        {"head": "SHAILOS DURING THE ROV'S LEAVE", "text": "Message Shailatext on 07403939613. They can also advise where to take any physical shailos."}
+        {"style": "light", "head": "UP TO AND INCLUDING 5 JANUARY", "text": "Rabbi Blau is away on leave."},
+        {"head": "SHAILOS DURING THE ROV'S LEAVE", "text": "Message Shailatext on 07403939613 and get advice on where to take any physical shailos."}
       ]
     },
     {
@@ -51,7 +57,17 @@ window.SLIDES = {
         {"big": "Delving into the Daf"},
         {"big": "Parsha Pearls"},
         {"big": "Ladies' Shiur"},
-        {"text": "The regular shiurim recommence from Monday 11 January 2027"}
+        {"text": "Regular Shiurim by the Rav will recommence on Monday 11 January"}
+      ]
+    },
+    {
+      "type": "notice",
+      "kicker": "YAHRZEIT",
+      "title": "Chaim Arukim",
+      "cards": [
+        {"style": "dark", "heb": "חיים ארוכים", "text": "Gina Cowan on the yahrzeit of her mother, 25 Teves"},
+        {"style": "dark", "text": "Elliot Weider on the yahrzeit of his mother, 25 Teves"},
+        {"style": "dark", "text": "Paul Simons on the yahrzeit of his father, 27 Teves"}
       ]
     },
     {
