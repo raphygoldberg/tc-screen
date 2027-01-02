@@ -87,6 +87,7 @@ h1{font-family:'Frank Ruhl Libre',serif;font-size:92px;line-height:1.05;margin:0
 (function(){
 var P=new URLSearchParams(location.search), stage=document.getElementById('stage');
 var DUR={welcome:12000,times:12000,shabbos:12000,avos:10000,notice:8000,poster:10000,questions:10000,sponsor:6000};
+function keep(s){return s.replace(/(\d{1,2}) (?=[A-Z][a-z]+)/g,'$1\u00a0')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fit(){
   var W=innerWidth,H=innerHeight;
@@ -147,7 +148,7 @@ var R={
   notice:function(d){
     var cards=(d.cards||[]).map(function(c){
       if(c.style==='dark')return '<div class="card dark">'+(c.heb?'<p class="heb" dir="rtl">'+esc(c.heb)+'</p>':'')+'<p class="ct">'+esc(c.text)+'</p></div>';
-      return '<div class="card '+(c.style||'')+'">'+(c.head?'<p class="ch">'+esc(c.head)+'</p>':'')+(c.big?'<p class="big">'+esc(c.big)+'</p>':'')+(c.text?'<p class="ct">'+esc(c.text)+'</p>':'')+'</div>';
+      return '<div class="card '+(c.style||'')+'">'+(c.head?'<p class="ch">'+esc(c.head)+'</p>':'')+(c.big?'<p class="big">'+esc(c.big)+'</p>':'')+(c.text?'<p class="ct">'+keep(esc(c.text))+'</p>':'')+'</div>';
     }).join('');
     return '<div class="pad">'+top(d.tag)+head(d.kicker,d.title,d.sub)+'<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px">'+cards+'</div><p class="foot">'+esc(d.foot||'toraschaim.org.uk')+'</p></div>';
   },
